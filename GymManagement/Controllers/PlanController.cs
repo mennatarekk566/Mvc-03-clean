@@ -1,5 +1,6 @@
 using GymManagement.Entities;
 using GymManagement.Repositories.Interfaces;
+using GymManagement.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymManagement.Controllers
@@ -32,25 +33,40 @@ namespace GymManagement.Controllers
                 // TODO: Show Error Message
                 return RedirectToAction(nameof(Index));
             }
-            var flag = await _membershipRepository.AnyAsync(M => M.PlanId == id && M.EndDate > DateTime.Now, ct); // tail of lambda cut off in frame; condition guessed
+            var flag = await _membershipRepository.AnyAsync(M => M.PlanId == id && M.EndDate > DateTime.Now, ct); // tail cut off in frame
             if (flag)
             {
                 // TODO: Show Error Message
                 return RedirectToAction(nameof(Index));
             }
-            return View(plan); // Part 06: view gets the Plan entity (EditPlanViewModel only arrives in Part 08)
+
+            // Plan --> Casting --> EditPlanViewModel
+            // Mapping
+            var planViewModel = new EditPlanViewModel
+            {
+                PlanName = plan.Name,
+                Description = plan.Description,
+                DurationDays = plan.DurationDays,
+                Price = plan.Price
+            };
+            return View(planViewModel);
         }
         [HttpPost]
-        public async Task<IActionResult> Edit(Plan plan, CancellationToken ct = default)
+        public async Task<IActionResult> Edit(int id, EditPlanViewModel plan, CancellationToken ct = default)
         {
-            var planFromDb = await _planRepository.GetByIdAsync(plan.Id, ct);
+            // Here
+            // Check Data
+            if (!ModelState.IsValid) return View(plan); // Server Side Validation
+
+            var planFromDb = await _planRepository.GetByIdAsync(id, ct);
 
             if (planFromDb is null || !planFromDb.IsActive)
             {
                 // TODO: Show Error Message
                 return RedirectToAction(nameof(Index));
             }
-            var flag = await _membershipRepository.AnyAsync(M => M.PlanId == plan.Id && M.EndDate > DateTime.Now, ct); // tail cut off in frame
+            var flag = await _membershipRepository.AnyAsync(M => M.PlanId == id && M.EndDate > DateTime.Now, ct); // tail cut off in frame
+
             if (flag)
             {
                 // TODO: Show Error Message

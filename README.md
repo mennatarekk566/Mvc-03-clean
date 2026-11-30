@@ -1,4 +1,4 @@
-# Mvc-03 (Gym Management, Route Academy .NET track) - manual rebuild from the videos
+# Mvc-03 clean (Gym Management, Route Academy .NET track) - manual rebuild from the videos
 
 One commit per video part. Each commit is the project as it looks at the END of that part.
 

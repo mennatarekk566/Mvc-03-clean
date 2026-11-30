@@ -19,6 +19,10 @@ namespace GymManagement
             //builder.Services.AddKeyedScoped<IPlanRepository, TestPlanRepository>("Test");
 
             //builder.Services.AddScoped<IPlanRepository, PlanRepository>(); // Register PlanRepository   (comment end cut off in frame)
+            // Built-in Service --> Built-in Functions
+            // Libray Service --> Extension Functions (Inside The Package...)
+            // User-Defined Services
+            // AddScoped / AddTransient / AddSingleton  --> Life Time
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddDbContext<GymDbContext>(option =>
             {

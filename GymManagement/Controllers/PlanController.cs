@@ -1,23 +1,22 @@
-using GymManagement.Contexts;
-using GymManagement.Repositories.Classes;
 using GymManagement.Repositories.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace GymManagement.Controllers
 {
     public class PlanController : Controller
     {
-        // Depend on the abstraction (slide: "Why Depend on an Interface").
-        // IPlanRepository planRepository = new PlanRepository();       // today
-        // IPlanRepository planRepository = new CachedPlanRepository(); // tomorrow
-        private readonly IPlanRepository planRepository = new PlanRepository();
-        // private readonly IPlanRepository planRepository = new TestPlanRepository(); // swapped briefly in the video
+        // Injected by the DI container (constructor shown in the Part 06 header: PlanController(IPlanRepository planRepository, IMembershipRepository membership...)
+        private readonly IPlanRepository _planRepository;
+
+        public PlanController(IPlanRepository planRepository)
+        {
+            _planRepository = planRepository;
+        }
 
         [HttpGet] // BaseUrl/Plan/Index
-        public async Task<IActionResult> Index(CancellationToken ct)
+        public async Task<IActionResult> Index(CancellationToken ct = default)
         {
-            var plans = await planRepository.GetAllAsync(ct);
+            var plans = await _planRepository.GetAllAsync(ct);
             return View(plans);
         }
     }

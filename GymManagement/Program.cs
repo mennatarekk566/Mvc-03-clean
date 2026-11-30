@@ -1,16 +1,29 @@
 using GymManagement.Contexts;
+using GymManagement.Repositories.Classes;
+using GymManagement.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace GymManagement
 {
     public class Program
     {
-        // PARTLY SEEN. Lines 1-10 and the end of the pipeline are standard template, NOT SEEN IN VIDEO.
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
             builder.Services.AddControllersWithViews(); // Register Built-in MVC Services
+            // DI Container
+            //builder.Services.
+            //builder.Services.AddKeyedScoped<IPlanRepository, PlanRepository>("Repo");
+            //builder.Services.AddKeyedScoped<IPlanRepository, TestPlanRepository>("Test");
+
+            //builder.Services.AddScoped<IPlanRepository, PlanRepository>(); // Register PlanRepository   (comment end cut off in frame)
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddDbContext<GymDbContext>(option =>
+            {
+                option.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")); // string name cut off in frame; matches appsettings
+            });
 
             var app = builder.Build();
 
@@ -23,7 +36,7 @@ namespace GymManagement
             }
 
             app.UseHttpsRedirection();
-            app.UseStaticFiles();
+            app.UseStaticFiles();   // NOT SEEN IN VIDEO: rest of pipeline = standard template
             app.UseRouting();
             app.UseAuthorization();
 

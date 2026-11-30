@@ -1,0 +1,1 @@
+NOT SEEN IN VIDEO: solution is called GymManagementSolution (Solution Explorer). Run `dotnet new sln -n GymManagementSolution && dotnet sln add GymManagement` to recreate it.

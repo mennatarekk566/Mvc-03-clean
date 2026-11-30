@@ -8,14 +8,9 @@ namespace GymManagement.Controllers
     {
         private GymDbContext dbContext = new();
 
-        public IActionResult IndexTest()
-        {
-            return View(); // Just To Go For Explaining Razor Views
-        }
-
         public async Task<IActionResult> Index()
         {
-            var plans = await dbContext.Plans.ToListAsync(); // queryable vs enumerable
+            var plans = await dbContext.Plans.ToListAsync();
             return View(plans);
         }
     }

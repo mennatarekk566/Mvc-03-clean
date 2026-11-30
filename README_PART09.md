@@ -1,0 +1,1 @@
+Part 09 frames sampled showed only EditPlanViewModel.cs (unchanged), a PlanViewModel.cs file in ViewModels, and PlanController line numbers shifting (Index action collapsed at line 29, Edit GET at line 53). Exact refactor of Index is NOT SEEN. Index.cshtml/controller still use the Plan entity here.

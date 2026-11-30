@@ -3,17 +3,16 @@ using GymManagement.Repositories.Interfaces;
 
 namespace GymManagement.Repositories.Classes
 {
-    // SEEN briefly in Part 03 (a fake repository used to show why we depend on the interface).
     // Body NOT SEEN IN VIDEO: stand-in returning fixed data.
     public class TestPlanRepository : IPlanRepository
     {
-        public Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default)
+        private static readonly List<Plan> _plans = new()
         {
-            IEnumerable<Plan> plans = new List<Plan>
-            {
-                new Plan { Id = 1, Name = "Test Plan", Description = "Fake data", DurationDays = 30, Price = 100, IsActive = true }
-            };
-            return Task.FromResult(plans);
-        }
+            new Plan { Id = 1, Name = "Test Plan", Description = "Fake data", DurationDays = 30, Price = 100, IsActive = true }
+        };
+
+        public Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default) => Task.FromResult<IEnumerable<Plan>>(_plans);
+        public Task<Plan?> GetByIdAsync(int id, CancellationToken ct = default) => Task.FromResult(_plans.FirstOrDefault(p => p.Id == id));
+        public Task<int> UpdateAsync(CancellationToken ct = default) => Task.FromResult(1);
     }
 }

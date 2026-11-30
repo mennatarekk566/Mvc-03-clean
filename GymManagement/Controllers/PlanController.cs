@@ -1,3 +1,4 @@
+using GymManagement.Entities;
 using GymManagement.Repositories.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -5,12 +6,13 @@ namespace GymManagement.Controllers
 {
     public class PlanController : Controller
     {
-        // Injected by the DI container (constructor shown in the Part 06 header: PlanController(IPlanRepository planRepository, IMembershipRepository membership...)
         private readonly IPlanRepository _planRepository;
+        private readonly IMembershipRepository _membershipRepository;
 
-        public PlanController(IPlanRepository planRepository)
+        public PlanController(IPlanRepository planRepository, IMembershipRepository membershipRepository)
         {
             _planRepository = planRepository;
+            _membershipRepository = membershipRepository;
         }
 
         [HttpGet] // BaseUrl/Plan/Index
@@ -19,5 +21,25 @@ namespace GymManagement.Controllers
             var plans = await _planRepository.GetAllAsync(ct);
             return View(plans);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id, CancellationToken ct = default)
+        {
+            var plan = await _planRepository.GetByIdAsync(id, ct);
+
+            if (plan is null || !plan.IsActive)
+            {
+                // TODO: Show Error Message
+                return RedirectToAction(nameof(Index));
+            }
+            var flag = await _membershipRepository.AnyAsync(M => M.PlanId == id && M.EndDate > DateTime.Now, ct); // tail of lambda cut off in frame; condition guessed
+            if (flag)
+            {
+                // TODO: Show Error Message
+                return RedirectToAction(nameof(Index));
+            }
+            return View(plan); // Part 06: view gets the Plan entity (EditPlanViewModel only arrives in Part 08)
+        }
+
     }
 }

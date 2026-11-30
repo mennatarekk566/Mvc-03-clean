@@ -22,8 +22,8 @@ namespace GymManagement
             // Built-in Service --> Built-in Functions
             // Libray Service --> Extension Functions (Inside The Package...)
             // User-Defined Services
-            // AddScoped / AddTransient / AddSingleton  --> Life Time
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>(); // NOT SEEN as final text (frame p06:111 shows the user typing this)
             builder.Services.AddDbContext<GymDbContext>(option =>
             {
                 option.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")); // string name cut off in frame; matches appsettings

@@ -51,6 +51,7 @@ namespace GymManagement.Controllers
             };
             return View(planViewModel);
         }
+        [ValidateAntiForgeryToken]
         [HttpPost]
         public async Task<IActionResult> Edit(int id, EditPlanViewModel plan, CancellationToken ct = default)
         {

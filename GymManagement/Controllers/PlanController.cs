@@ -40,6 +40,39 @@ namespace GymManagement.Controllers
             }
             return View(plan); // Part 06: view gets the Plan entity (EditPlanViewModel only arrives in Part 08)
         }
+        [HttpPost]
+        public async Task<IActionResult> Edit(Plan plan, CancellationToken ct = default)
+        {
+            var planFromDb = await _planRepository.GetByIdAsync(plan.Id, ct);
 
+            if (planFromDb is null || !planFromDb.IsActive)
+            {
+                // TODO: Show Error Message
+                return RedirectToAction(nameof(Index));
+            }
+            var flag = await _membershipRepository.AnyAsync(M => M.PlanId == plan.Id && M.EndDate > DateTime.Now, ct); // tail cut off in frame
+            if (flag)
+            {
+                // TODO: Show Error Message
+                return RedirectToAction(nameof(Index));
+            }
+
+            // Apply Update
+            planFromDb.Price = plan.Price;
+            planFromDb.Description = plan.Description;
+            planFromDb.DurationDays = plan.DurationDays;
+            planFromDb.UpdatedAt = DateTime.Now;
+
+            // Save Changes
+            var result = await _planRepository.UpdateAsync(ct);
+            if (result > 0)
+            {
+                // Success Message
+                return RedirectToAction(nameof(Index));
+            }
+
+            ModelState.AddModelError(string.Empty, "Failed To Edit Plan !");
+            return View(plan);
+        }
     }
 }
